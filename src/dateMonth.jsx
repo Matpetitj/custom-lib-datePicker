@@ -18,7 +18,7 @@ const DateMonth = ({ currentDate, onMonthSelect, maxDate }) => {
 
     // If maxDate and same year, make sure month selection doesn't go past max
     if (maxDate && currentYear === maxDate.getFullYear() && index > maxDate.getMonth()) {
-      return; // blocked
+      return; // empêche un mois après la maxDate
     }
 
     onMonthSelect && onMonthSelect(newDate);
