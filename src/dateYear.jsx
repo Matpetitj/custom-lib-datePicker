@@ -3,8 +3,8 @@ import React, { useState } from "react";
 const DateYear = ({ currentDate, onYearSelect, range = 100, maxDate }) => {
   const [isOpen, setIsOpen] = useState(false);
   const nowYear = new Date().getFullYear();
-  const startYear = nowYear;
-  const endYear = nowYear - (range - 1);
+  const startYear = maxDate ? maxDate.getFullYear() : nowYear;
+  const endYear = startYear - (range - 1);
 
   let years = [];
   for (let y = startYear; y >= endYear; y--) years.push(y);

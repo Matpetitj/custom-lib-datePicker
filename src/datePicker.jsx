@@ -47,12 +47,14 @@ const CustomDatePicker = ({
   // Synchronisation avec props externes
   useEffect(() => {
     if (selected) {
-      setCurrentDate(new Date(selected));
+      setCurrentDate(clampToMaxDate(new Date(selected), computedMaxDate));
     } else if (computedMaxDate) {
       setCurrentDate(new Date(computedMaxDate));
+    } else {
+      setCurrentDate(new Date());
     }
-
   }, [selected, computedMaxDate]);
+
 
   const ref = useRef();
 
